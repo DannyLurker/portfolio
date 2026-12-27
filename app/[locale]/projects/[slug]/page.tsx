@@ -2,23 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { Container } from "@/components/layout/container";
-import { Section } from "@/components/layout/section";
-import { Panel } from "@/components/panel";
-import { ScrollReveal } from "@/components/scroll-reveal";
-import { Tag } from "@/components/tag";
 import { buttonVariants } from "@/components/ui/button";
 import {
   getMessages,
   getProjectBySlug,
   getProjectSlugs,
-  getProjects,
+  getProfile,
   requireLocale,
 } from "@/lib/content";
-import { sectionHref } from "@/lib/navigation";
-import { cn } from "@/lib/utils";
 import { notFound } from "next/navigation";
-import { getProfile } from "@/lib/content";
 import {
   getLanguageAlternates,
   getPageUrl,
@@ -79,13 +71,6 @@ export async function generateMetadata({
   };
 }
 
-const caseStudyParts = [
-  { id: "problem", message: "project.part.problem" },
-  { id: "approach", message: "project.part.approach" },
-  { id: "built", message: "project.part.built" },
-  { id: "outcome", message: "project.part.outcome" },
-] as const;
-
 export default async function ProjectPage({
   params,
 }: {
@@ -98,58 +83,33 @@ export default async function ProjectPage({
 
   if (!project) notFound();
 
-  const projectOrder = getProjects(locale).findIndex(
-    (entry) => entry.slug === slug,
-  );
-  const orderLabel = String(projectOrder + 1).padStart(2, "0");
+  const projectsHref = `/${locale}/projects`;
   const study = [
-    project.caseStudy.problem,
-    project.caseStudy.approach,
-    project.caseStudy.built,
-    project.outcome,
-  ];
+    ["project.part.problem", project.caseStudy.problem],
+    ["project.part.approach", project.caseStudy.approach],
+    ["project.part.built", project.caseStudy.built],
+    ["project.part.outcome", project.outcome],
+  ] as const;
 
   return (
-    <Section bordered={false} className="pb-2xl pt-xl md:pt-2xl">
-      <Container>
-        <Link
-          href={sectionHref(locale, "work")}
-          className={cn(
-            buttonVariants({ variant: "ghost", size: "md" }),
-            "-ml-3 min-h-11",
-          )}
-        >
+    <div className="folio flex-1">
+      <article className="case-study">
+        <Link href={projectsHref} className="case-study-back">
           <ArrowLeft aria-hidden="true" className="size-4" />
           {messages["project.back"]}
         </Link>
 
-        <header className="mt-xl border-b border-border pb-xl">
-          <div className="flex flex-wrap items-center gap-sm type-mono-badge text-muted-foreground">
-            <span>{orderLabel}</span>
-            <span aria-hidden="true" className="text-faint">
-              /
-            </span>
-            <span>{project.role}</span>
-          </div>
-          <h1 className="mt-md type-display-hero text-foreground">
-            {project.name}
-          </h1>
-          <p className="mt-md max-w-3xl type-body-lg text-muted-foreground">
-            {project.summary}
-          </p>
-
-          <ul
-            aria-label={messages["project.stackLabel"]}
-            className="mt-lg flex flex-wrap gap-sm"
-          >
+        <header className="case-study-header">
+          <p className="case-study-role">{project.role}</p>
+          <h1>{project.name}</h1>
+          <p className="case-study-summary">{project.summary}</p>
+          <ul aria-label={messages["project.stackLabel"]} className="case-study-stack">
             {project.stack.map((item) => (
-              <li key={item}>
-                <Tag>{item}</Tag>
-              </li>
+              <li key={item}>{item}</li>
             ))}
           </ul>
 
-          <div className="mt-lg flex flex-wrap items-center gap-sm">
+          <div className="case-study-actions">
             {project.liveUrl ? (
               <Link
                 href={project.liveUrl}
@@ -175,54 +135,34 @@ export default async function ProjectPage({
                 <ArrowUpRight aria-hidden="true" className="size-4" />
               </Link>
             ) : null}
-            {project.private ? <Tag>{messages["project.private"]}</Tag> : null}
+            {project.private ? <span>{messages["project.private"]}</span> : null}
           </div>
         </header>
 
-        <ScrollReveal className="mt-xl">
-          <Panel className="overflow-hidden p-xs md:p-sm">
-            <Image
-              src={project.cover.src}
-              alt={project.cover.alt}
-              width={project.cover.width}
-              height={project.cover.height}
-              sizes="(max-width: 768px) calc(100vw - 2rem), (max-width: 1200px) calc(100vw - 4rem), 1160px"
-              className="h-auto w-full rounded-md"
-            />
-          </Panel>
-        </ScrollReveal>
+        <figure className="case-study-cover">
+          <Image
+            src={project.cover.src}
+            alt={project.cover.alt}
+            width={project.cover.width}
+            height={project.cover.height}
+            sizes="(max-width: 1200px) 91vw, 1160px"
+          />
+        </figure>
 
-        <ol className="mt-2xl divide-y divide-border border-y border-border">
-          {caseStudyParts.map((part, index) => (
-            <li key={part.id} className="py-lg md:py-xl">
-              <ScrollReveal className="grid gap-md md:grid-cols-[minmax(12rem,0.7fr)_minmax(0,1.3fr)] md:gap-xl">
-                <h2 className="type-headline-md text-foreground">
-                  <span className="mr-md type-mono-badge text-muted-foreground">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  {messages[part.message]}
-                </h2>
-                <p className="max-w-3xl type-body-lg text-muted-foreground">
-                  {study[index]}
-                </p>
-              </ScrollReveal>
-            </li>
+        <div className="case-study-sections">
+          {study.map(([label, copy]) => (
+            <section key={label}>
+              <h2>{messages[label]}</h2>
+              <p>{copy}</p>
+            </section>
           ))}
-        </ol>
+        </div>
 
-        <ScrollReveal className="mt-xl">
-          <Link
-            href={sectionHref(locale, "work")}
-            className={cn(
-              buttonVariants({ variant: "ghost", size: "md" }),
-              "-ml-3 min-h-11",
-            )}
-          >
-            <ArrowLeft aria-hidden="true" className="size-4" />
-            {messages["project.back"]}
-          </Link>
-        </ScrollReveal>
-      </Container>
-    </Section>
+        <Link href={projectsHref} className="case-study-back">
+          <ArrowLeft aria-hidden="true" className="size-4" />
+          {messages["project.back"]}
+        </Link>
+      </article>
+    </div>
   );
 }

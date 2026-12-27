@@ -21,6 +21,7 @@ export const XIcon = (props: React.SVGProps<SVGSVGElement>) => (
     height="24"
     viewBox="0 0 24 24"
     fill="currentColor"
+    {...props}
   >
     <path d="M18.901 1.153h3.308l-7.227 8.26L23.484 22.5h-6.769l-5.3-6.932L5.348 22.5H2.037l7.73-8.835L1.333 1.153h6.941l4.79 6.326 5.837-6.326Zm-1.16 19.131h1.833L7.151 3.252H5.184L17.741 20.284Z" />
   </svg>

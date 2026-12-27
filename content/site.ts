@@ -124,7 +124,7 @@ export const siteContent: SiteContent = {
   ],
   activityRepositories: ["DannyLurker/internal-management-system"],
   skills: {
-    top: ["TypeScript", "Next.js", "PostgreSQL", "Laravel"],
+    top: ["TypeScript", "Next.js", "PostgreSQL"],
     all: [
       "TypeScript",
       "JavaScript",

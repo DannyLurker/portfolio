@@ -57,10 +57,12 @@ function Button({
       aria-busy={loading || undefined}
       {...props}
     >
-      {loading ? (
-        <Loader2 aria-hidden="true" className="size-4 animate-spin" />
-      ) : null}
-      {children}
+      {loading && !asChild ? (
+        <>
+          <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+          {children}
+        </>
+      ) : children}
     </Comp>
   )
 }

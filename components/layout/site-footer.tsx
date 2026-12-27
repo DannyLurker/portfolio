@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/container";
-import { SocialLinks } from "@/components/layout/social-links";
-import type { Messages, Profile, SocialLink } from "@/lib/content/types";
+import type { Messages, Profile } from "@/lib/content/types";
 import type { Locale } from "@/lib/i18n/locales";
 import { sectionHref, siteSections } from "@/lib/navigation";
 
@@ -12,12 +11,10 @@ const COPYRIGHT_YEAR = new Date().getFullYear();
 function SiteFooter({
   locale,
   profile,
-  links,
   messages,
 }: {
   locale: Locale;
   profile: Profile;
-  links: SocialLink[];
   messages: Messages;
 }) {
   const copyright = `© ${COPYRIGHT_YEAR} ${profile.name}.`;

@@ -9,6 +9,8 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    ".motion/**",
+    ".taste-skill/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

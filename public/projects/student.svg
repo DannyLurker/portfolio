@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs><pattern id="lines" width="50" height="40" patternUnits="userSpaceOnUse"><path d="M0 39H50" stroke="#2948ac" opacity=".18" stroke-width="2"/></pattern></defs>
+<rect width="1200" height="675" fill="#dde5fe"/><rect width="1200" height="675" fill="url(#lines)"/>
+<g transform="rotate(-9 600 338)"><rect x="340" y="95" width="550" height="510" rx="28" fill="#122a78"/><rect x="330" y="80" width="550" height="510" rx="28" fill="#294bc0"/>
+<path d="M395 80V590" stroke="#152c7f" stroke-width="9"/>
+<g fill="white" font-family="Arial,sans-serif" font-size="98" font-weight="700" letter-spacing="-5"><text x="435" y="360">Student</text><text x="435" y="455">Info App</text></g>
+<path d="M440 180l72-32 72 32-72 32zM465 205v23q45 30 94 0v-23M584 180v50" stroke="white" stroke-width="8" fill="none" stroke-linejoin="round"/>
+<path d="M694 80v125l33-27 33 27V80" fill="#ffd365"/></g></svg>

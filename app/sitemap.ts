@@ -7,15 +7,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: getPageUrl(locale),
     alternates: { languages: getLanguageAlternates() },
   }))
-  const projectPages = getProjectSlugs().flatMap((slug) =>
-    locales.map((locale) => {
-      const pathname = `projects/${slug}`
-
-      return {
-        url: getPageUrl(locale, pathname),
-        alternates: { languages: getLanguageAlternates(pathname) },
-      }
-    }),
+  const projectPaths = [
+    "projects",
+    ...getProjectSlugs().map((slug) => `projects/${slug}`),
+  ]
+  const projectPages = projectPaths.flatMap((pathname) =>
+    locales.map((locale) => ({
+      url: getPageUrl(locale, pathname),
+      alternates: { languages: getLanguageAlternates(pathname) },
+    })),
   )
 
   return [...homePages, ...projectPages]
