@@ -21,6 +21,7 @@ type Work = {
   image: string;
   label: string;
   description: string;
+  demo?: string;
   repo?: string;
   study?: string;
 };
@@ -55,6 +56,7 @@ export function ProjectIndex({
     {
       name: "Breeze Resort",
       image: "/projects/breeze-resort.png",
+      demo: "https://drive.google.com/file/d/1VTw3inP3Z-Ab6K8UITvLxDs9WPRStwjM/view?usp=drivesdk",
       label: prototype,
       description: en
         ? "Explore a fictional waterfront resort floor by floor, compare room views and prepare a stay inquiry."
@@ -63,6 +65,7 @@ export function ProjectIndex({
     {
       name: "Bhinneka",
       image: "/projects/bhinneka.png",
+      demo: "https://drive.google.com/file/d/12tnT802eLNBZIjlwwUhZa8fwc-oDGM8w/view?usp=drivesdk",
       label: prototype,
       description: en
         ? "A bilingual restaurant site for families exploring Indonesian dishes and planning a visit to Batam Center. The footage is illustrative (Has no relation to Bhineka Resto and Cafe, only for project reference)."
@@ -71,6 +74,7 @@ export function ProjectIndex({
     {
       name: "Dokter Property",
       image: "/projects/dokter-property.png",
+      demo: "https://drive.google.com/file/d/1kZ_6taDdYW7GR7IBF24y451ICQyrabAd/view?usp=drivesdk",
       label: prototype,
       description: en
         ? "Choose an area on the Batam map, compare sample listings and draft a property inquiry for WhatsApp (Has no relation with Dokter Property, only for project reference)."
@@ -210,6 +214,11 @@ export function ProjectIndex({
               <small>{selected.label}</small>
               <h3 id="project-name">{selected.name}</h3>
               <p>{selected.description}</p>
+              {selected.demo && (
+                <a href={selected.demo} target="_blank" rel="noopener noreferrer">
+                  {en ? "Watch prototype video" : "Tonton video prototipe"} ↗
+                </a>
+              )}
               {selected.study && (
                 <Link
                   href={selected.study}

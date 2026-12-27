@@ -55,3 +55,11 @@ Stored in `docs/specs/`. Format: `docs/specs/NNNN-title.md`.
 - Base UI components come from shadcn/ui, themed to the `DESIGN.md` tokens, never left at shadcn defaults.
 - Personal facts come only from `docs/profile.md` and never get invented or replaced with placeholder copy.
 - `docs/scope/scope.md` is the feature plan; change it through `/scope`.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
