@@ -15,8 +15,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/projects/:path*",
-        destination: "/en/projects/:path*",
+        source: "/projects/:slug([^/.]+)",
+        destination: "/en/projects/:slug",
         permanent: false,
       },
       {

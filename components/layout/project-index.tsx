@@ -128,13 +128,13 @@ export function ProjectIndex({
   }
   return (
     <>
-      {profile && <Hero locale={locale} profile={profile} onPreview={openProject} />}
+      {profile && (
+        <Hero locale={locale} profile={profile} onPreview={openProject} />
+      )}
       <div className="folio">
         <section id="work" aria-labelledby="work-title">
           <div className="work-heading">
-            <Heading id="work-title">
-              {messages["projects.heading"]}
-            </Heading>
+            <Heading id="work-title">{messages["projects.heading"]}</Heading>
             <div className="switch-view">
               <Button
                 variant="icon"
