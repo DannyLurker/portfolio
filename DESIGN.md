@@ -1,5 +1,5 @@
 ---
-name: Obsidian Blueprint
+name: Danny Ng Portfolio
 colors:
   surface: "#131315"
   surface-dim: "#131315"
@@ -144,9 +144,15 @@ spacing:
 
 Figma Design Link: [UI](https://www.figma.com/design/iRpOoAdvd5nJH93ks6moht/Untitled?node-id=2001-6&t=WoEREljT7BW7GgIZ-4)
 
-## Brand & Style
+## Portfolio homepage
 
-The design system embodies an ultra-focused, architectural developer aesthetic. Built on rigorous dark-mode minimalism, it pairs low-luminance deep obsidian canvases with electric azure accents to project extreme engineering competence, precision, and craftsmanship.
+Through the Lens opens on white (#ffffff). Use black ink (#101114) for the name and main action, muted charcoal (#525963) for supporting copy and cobalt (#1855df) for the focus, light sweep and timeline. The interior camera shots use deep blue-black (#04070c). Return to white as the gallery comes into view. The supplied portrait belongs in the biography.
+
+Use Instrument Sans for the homepage. Place the name, role and one sentence to the left of the camera on desktop. Stack the camera above the introduction on phones. Keep the header and the direct Work and Contact paths available throughout. Preserve native page scrolling. When motion is reduced or the video is unavailable, follow the still opening with the complete project gallery.
+
+Use 4.5vw gutters with a 20px minimum. Pair projects on desktop and stack them below 768px. Keep labels in HTML and open uncropped previews in a keyboard-accessible viewer. Identify prototypes and illustrated covers. Use the existing dark tokens below for contact, the contribution graph, footer and case studies.
+
+## Dark surfaces and case studies
 
 ### Core Ethos
 

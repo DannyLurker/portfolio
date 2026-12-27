@@ -4,8 +4,6 @@ import { MotionProvider } from "@/components/motion-provider";
 import { SkipLink } from "@/components/layout/skip-link";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { SiteIntroSessionScript } from "@/components/site-intro-session-script";
-import { SiteAtmosphere } from "@/components/site-atmosphere";
 import {
   getLanguageAlternates,
   getPageUrl,
@@ -15,13 +13,14 @@ import {
 } from "@/lib/seo";
 import {
   assertContentValid,
-  getLinks,
   getMessages,
   getProfile,
   locales,
   requireLocale,
 } from "@/lib/content";
 import "@/app/globals.css";
+import "@/app/font.css";
+import "@/app/portfolio.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -96,7 +95,6 @@ export default async function LocaleLayout({
 
   const profile = getProfile(locale);
   const messages = getMessages(locale);
-  const links = getLinks();
 
   return (
     <html
@@ -104,23 +102,14 @@ export default async function LocaleLayout({
       className={`${geistSans.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >
-      <head>
-        <SiteIntroSessionScript />
-      </head>
+
       <body className="flex min-h-full flex-col bg-background text-foreground">
-        <noscript>
-          <style>{"#site-intro { display: none !important; }"}</style>
-        </noscript>
         <MotionProvider>
-          <SiteAtmosphere
-            name={profile.name}
-            skipLabel={messages["intro.skip"]}
-          />
           <div className="relative z-10 flex flex-1 flex-col">
             <SkipLink label={messages["skip.label"]} />
             <SiteHeader
               locale={locale}
-              displayName={profile.displayName}
+              displayName={profile.name}
               messages={messages}
             />
             <main id="main" tabIndex={-1} className="flex flex-1 flex-col">
@@ -129,7 +118,6 @@ export default async function LocaleLayout({
             <SiteFooter
               locale={locale}
               profile={profile}
-              links={links}
               messages={messages}
             />
           </div>

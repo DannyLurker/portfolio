@@ -16,13 +16,13 @@ function SiteHeader({
   messages: Messages;
 }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
+    <header className="masthead sticky top-0 z-40">
       <Container className="flex h-16 items-center justify-between gap-md">
         <Link
           href={`/${locale}`}
           className="inline-flex min-h-11 items-center rounded-sm type-headline-sm text-foreground transition-colors hover:text-electric"
         >
-          {displayName}
+          {displayName}<span aria-hidden="true" className="brand-dot">.</span>
         </Link>
 
         <div className="flex items-center gap-sm">

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Through the Lens · Motion review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070b12;color:white;font:16px system-ui}
+main{width:min(94vw,1350px,135vh);margin:auto;padding:3vh 0}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(22px,3vw,36px);font-weight:500;letter-spacing:-.04em;margin:0}
+video{width:100%;display:block;aspect-ratio:16/9;margin:1rem 0}
+input{width:100%;accent-color:#76bbff;cursor:pointer;margin:12px 0}
+button{font:inherit;color:inherit;border:1px solid #364052;background:transparent;padding:10px 14px;border-radius:25px;cursor:pointer}
+button:hover,button[aria-current=true]{color:#071320;background:#a8d4ff}
+output{font-variant-numeric:tabular-nums}
+p,small{color:#aebfd3}
+nav{justify-content:start;margin-top:20px}
+</style>
+<main>
+<header><h1>Through the Lens</h1><small>Motion guide · 24 fps · 15 s</small></header>
+<video src="through-the-lens.mp4" muted playsinline preload="auto" aria-label="Camera assembly, opening aperture and project gallery"></video>
+<footer><div><button id="play">Play</button> <button id="back" aria-label="Previous frame">−1</button> <button id="next" aria-label="Next frame">+1</button></div><output></output></footer>
+<input aria-label="Frame" type="range" min="0" max="359" value="0">
+<nav aria-label="Jump to shot"></nav>
+<p>Use the arrow keys to step through each cut in either direction. Drag the timeline to preview a scroll.</p>
+</main>
+<script>
+const video=document.querySelector('video'), range=document.querySelector('input')
+const shots=[0,36,72,132,180,216,252,288]
+const buttons=['Introduction','Perspective','Deconstruction','Architecture','Alignment','Aperture','Through the lens','Creation'].map((name,i)=>{
+  const button=document.createElement('button')
+  button.textContent=name
+  button.onclick=()=>seek(shots[i])
+  document.querySelector('nav').append(button)
+  return button
+})
+function show(frame){
+  range.value=frame
+  document.querySelector('output').textContent='Frame '+frame+' / 359'
+  buttons.forEach((button,i)=>button.setAttribute('aria-current',frame>=shots[i]&&frame<(shots[i+1]??360)))
+}
+function seek(frame){
+  video.pause()
+  frame=Math.min(359,Math.max(0,frame))
+  video.currentTime=(frame+.25)/24
+  show(frame)
+}
+function update(){
+  if(!video.paused){show(Math.min(359,Math.floor(video.currentTime*24)));requestAnimationFrame(update)}
+}
+range.oninput=()=>seek(+range.value)
+document.querySelector('#back').onclick=()=>seek(+range.value-1)
+document.querySelector('#next').onclick=()=>seek(+range.value+1)
+const play=document.querySelector('#play')
+play.onclick=()=>video.paused?video.play():video.pause()
+video.onplay=()=>{play.textContent='Pause';update()}
+video.onpause=()=>{play.textContent='Play'}
+video.onended=()=>show(359)
+document.onkeydown=e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(+range.value+(e.key==='ArrowRight'?1:-1))}
+}
+show(0)
+</script>
+</html>

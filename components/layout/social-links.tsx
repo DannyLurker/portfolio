@@ -1,8 +1,8 @@
 import { Link } from "@/components/link";
 import type { SocialIcon, SocialLink } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
-import { GithubIcon, InstagramIcon, LinkedinIcon } from "../icons";
-import { XIcon } from "lucide-react";
+import { GithubIcon, InstagramIcon, LinkedinIcon, XIcon } from "../icons";
+
 
 const icons: Record<
   SocialIcon,

@@ -79,7 +79,7 @@ function SiteNav({ locale, messages }: { locale: Locale; messages: Messages }) {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, [pathname]);
+  }, [pathname, setActiveId]);
 
   useEffect(() => {
     if (!open) return;

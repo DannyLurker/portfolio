@@ -23,6 +23,7 @@ function ContactSection({
 
         <div className="mt-lg grid gap-xl md:grid-cols-[minmax(0,1.35fr)_minmax(15rem,0.65fr)] md:gap-2xl">
           <Panel>
+            <p className="mb-lg type-body-lg">{profile.availabilityLine}</p>
             <ContactForm
               email={profile.email}
               messages={messages}
