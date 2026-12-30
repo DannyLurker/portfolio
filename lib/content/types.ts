@@ -54,6 +54,9 @@ export type Project = {
   private: boolean
   cover: ProjectCover
   caseStudy: ProjectCaseStudy
+  status: string
+  demoUrl: string | null
+  isConcept: boolean
 }
 
 export type ProjectCover = {
@@ -126,6 +129,9 @@ export type ProjectContent = {
   private: boolean
   cover: ProjectCoverContent
   caseStudy: ProjectCaseStudyContent
+  status: LocalizedString
+  demoUrl: string | null
+  isConcept: boolean
 }
 
 export type ProjectCoverContent = {
@@ -169,6 +175,11 @@ export type Messages = {
   "notFound.description": string
   "notFound.home": string
   "project.back": string
+  "project.next": string
+  "project.previous": string
+  "project.demo": string
+  "project.previewNote": string
+  "project.disclaimer": string
   "project.liveSite": string
   "project.source": string
   "project.private": string
