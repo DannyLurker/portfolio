@@ -52,71 +52,15 @@ export function ProjectIndex({
 }) {
   const en = locale === "en";
   const prototype = en ? "Prototype" : "Prototipe";
-  const items: Work[] = [
-    {
-      name: "Breeze Resort",
-      image: "/projects/breeze-resort.png",
-      demo: "https://drive.google.com/file/d/1VTw3inP3Z-Ab6K8UITvLxDs9WPRStwjM/view?usp=drivesdk",
-      label: prototype,
-      description: en
-        ? "Explore a fictional waterfront resort floor by floor, compare room views and prepare a stay inquiry."
-        : "Jelajahi resor tepi laut fiktif per lantai, bandingkan pemandangan kamar, dan siapkan pertanyaan untuk pihak resor.",
-    },
-    {
-      name: "Bhinneka",
-      image: "/projects/bhinneka.png",
-      demo: "https://drive.google.com/file/d/12tnT802eLNBZIjlwwUhZa8fwc-oDGM8w/view?usp=drivesdk",
-      label: prototype,
-      description: en
-        ? "A bilingual restaurant site for families exploring Indonesian dishes and planning a visit to Batam Center. The footage is illustrative (Has no relation to Bhineka Resto and Cafe, only for project reference)."
-        : "Situs restoran dwibahasa untuk keluarga yang ingin menjelajahi masakan Indonesia dan berkunjung ke Batam Center. Video bersifat ilustratif (Tidak memiliki hubungan dengan Bhineka Resto and Cafe, hanya sebagai bahan referensi projek).",
-    },
-    {
-      name: "Dokter Property",
-      image: "/projects/dokter-property.png",
-      demo: "https://drive.google.com/file/d/1kZ_6taDdYW7GR7IBF24y451ICQyrabAd/view?usp=drivesdk",
-      label: prototype,
-      description: en
-        ? "Choose an area on the Batam map, compare sample listings and draft a property inquiry for WhatsApp (Has no relation with Dokter Property, only for project reference)."
-        : "Pilih kawasan di peta Batam, bandingkan contoh properti, dan siapkan pertanyaan lewat WhatsApp (Tidak memiliki hubungan dengan Dokter Property, hanya sebagai bahan referensi project).",
-    },
-    ...projects.flatMap((project) =>
-      project.cover
-        ? [
-            {
-              name: project.name,
-              image: project.cover.src,
-              label: en ? "Hotel operations" : "Operasional hotel",
-              description: en
-                ? "Hotel staff can follow stock movements and audit inventory changes."
-                : "Staf hotel dapat memantau pergerakan stok dan mengaudit perubahan inventaris.",
-              study: "/" + locale + "/projects/" + project.slug,
-              repo: project.repoUrl ?? undefined,
-            },
-          ]
-        : [],
-    ),
-    {
-      name: "AmbaToBuy",
-      image: "/projects/ambatobuy.png",
-      label: en ? "Food preorders" : "Prapesan makanan",
-      repo: "https://github.com/DannyLurker/AmbaToBuy",
-      description: en
-        ? "A bazaar ordering site where visitors can browse food and drinks and place orders before the event."
-        : "Pengunjung bazar dapat menjelajahi menu makanan dan minuman lalu memesan sebelum acara.",
-    },
-    {
-      name: "Student Info App",
-      image: "/projects/student.svg",
-      label: en
-        ? "School portal · Project cover"
-        : "Portal sekolah · Sampul proyek",
-      repo: "https://github.com/DannyLurker/student-info-app-NextJS",
-      description: en
-        ? "A school portal for attendance, grades and disciplinary records, with separate views for staff, students and parents. In development."
-        : "Portal absensi, nilai, dan catatan kedisiplinan dengan tampilan khusus bagi staf, siswa, dan orang tua. Dalam pengembangan.",
-    },
-  ];
+  const items: Work[] = projects.map((project) => ({
+    name: project.name,
+    image: project.cover.src,
+    label: project.status,
+    description: project.summary,
+    demo: project.demoUrl ?? undefined,
+    repo: !project.private ? project.repoUrl ?? undefined : undefined,
+    study: `/${locale}/projects/${project.slug}`,
+  }));
   const [list, setList] = useState(false);
   const [index, setIndex] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
