@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import {
   getMessages,
   getProjectBySlug,
   getProjectSlugs,
+  getProjects,
   getProfile,
   requireLocale,
 } from "@/lib/content";
@@ -84,11 +85,15 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   const projectsHref = `/${locale}/projects`;
+  const projects = getProjects(locale);
+  const index = projects.findIndex((item) => item.slug === slug);
+  const previous = index > 0 ? projects[index - 1] : null;
+  const next = index < projects.length - 1 ? projects[index + 1] : null;
   const study = [
     ["project.part.problem", project.caseStudy.problem],
     ["project.part.approach", project.caseStudy.approach],
     ["project.part.built", project.caseStudy.built],
-    ["project.part.outcome", project.outcome],
+    ["project.part.outcome", project.caseStudy.result],
   ] as const;
 
   return (
@@ -100,7 +105,7 @@ export default async function ProjectPage({
         </Link>
 
         <header className="case-study-header">
-          <p className="case-study-role">{project.role}</p>
+          <p className="case-study-role">{project.status} · {project.role}</p>
           <h1>{project.name}</h1>
           <p className="case-study-summary">{project.summary}</p>
           <ul aria-label={messages["project.stackLabel"]} className="case-study-stack">
@@ -109,6 +114,7 @@ export default async function ProjectPage({
             ))}
           </ul>
 
+          {project.isConcept ? <p className="case-study-disclaimer">{messages["project.disclaimer"]}</p> : null}
           <div className="case-study-actions">
             {project.liveUrl ? (
               <Link
@@ -135,7 +141,7 @@ export default async function ProjectPage({
                 <ArrowUpRight aria-hidden="true" className="size-4" />
               </Link>
             ) : null}
-            {project.private ? <span>{messages["project.private"]}</span> : null}
+            {project.demoUrl ? <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className={buttonVariants({variant:"secondary", size:"md", className:"min-h-11"})}>{messages["project.demo"]}<ArrowUpRight aria-hidden className="size-4" /></a> : null}
           </div>
         </header>
 
@@ -148,6 +154,7 @@ export default async function ProjectPage({
             sizes="(max-width: 1200px) 91vw, 1160px"
           />
         </figure>
+        {project.slug === "bpr-ad-qr-rebuild" || project.slug === "student-info-app" ? <p className="case-study-image-note">{messages["project.previewNote"]}</p> : null}
 
         <div className="case-study-sections">
           {study.map(([label, copy]) => (
@@ -158,10 +165,11 @@ export default async function ProjectPage({
           ))}
         </div>
 
-        <Link href={projectsHref} className="case-study-back">
-          <ArrowLeft aria-hidden="true" className="size-4" />
-          {messages["project.back"]}
-        </Link>
+        <nav className="case-study-navigation" aria-label={messages["projects.heading"]}>
+          {previous ? <Link href={`/${locale}/projects/${previous.slug}`} className="case-study-next"><ArrowLeft aria-hidden className="size-4" /><span><small>{messages["project.previous"]}</small><strong>{previous.name}</strong></span></Link> : <span />}
+          {next ? <Link href={`/${locale}/projects/${next.slug}`} className="case-study-next"><span><small>{messages["project.next"]}</small><strong>{next.name}</strong></span><ArrowRight aria-hidden className="size-4" /></Link> : <span />}
+        </nav>
+        <Link href={projectsHref} className="case-study-back"><ArrowLeft aria-hidden="true" className="size-4" />{messages["project.back"]}</Link>
       </article>
     </div>
   );
