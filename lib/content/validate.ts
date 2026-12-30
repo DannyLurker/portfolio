@@ -206,6 +206,9 @@ function checkProject(
   checkLocalizedString(errors, `${path}.role`, project.role)
   checkLocalizedString(errors, `${path}.outcome`, project.outcome)
   checkStringArray(errors, `${path}.stack`, project.stack, 1)
+  checkLocalizedString(errors, `${path}.status`, project.status)
+  checkUrl(errors, `${path}.demoUrl`, project.demoUrl)
+  if (typeof project.isConcept !== "boolean") errors.push(`${path}.isConcept must be a boolean`)
 
   const cover = project.cover
   if (!cover || typeof cover !== "object") {
