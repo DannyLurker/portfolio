@@ -75,6 +75,9 @@ export function getProjects(locale: Locale): Project[] {
       width: project.cover.width,
       height: project.cover.height,
     },
+    status: resolveString(project.status, locale),
+    demoUrl: project.demoUrl,
+    isConcept: project.isConcept,
     caseStudy: {
       problem: resolveString(project.caseStudy.problem, locale),
       approach: resolveString(project.caseStudy.approach, locale),
@@ -106,6 +109,9 @@ export function getProjectBySlug(
       width: project.cover.width,
       height: project.cover.height,
     },
+    status: resolveString(project.status, locale),
+    demoUrl: project.demoUrl,
+    isConcept: project.isConcept,
     caseStudy: {
       problem: resolveString(project.caseStudy.problem, locale),
       approach: resolveString(project.caseStudy.approach, locale),
