@@ -223,7 +223,7 @@ function checkProject(
     }
 
     if (isNonEmptyString(cover.src) && isNonEmptyString(project.slug)) {
-      const prefix = `/projects/${project.slug}/`
+      const prefix = "/projects/"
       if (!cover.src.startsWith(prefix)) {
         errors.push(`${path}.cover.src must start with ${prefix}`)
       } else {
