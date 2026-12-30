@@ -51,7 +51,6 @@ export function ProjectIndex({
   messages: Messages;
 }) {
   const en = locale === "en";
-  const prototype = en ? "Prototype" : "Prototipe";
   const items: Work[] = projects.map((project) => ({
     name: project.name,
     image: project.cover.src,
