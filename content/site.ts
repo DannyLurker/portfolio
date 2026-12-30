@@ -131,7 +131,7 @@ export const siteContent: SiteContent = {
       demoUrl: null,
       isConcept: false,
       cover: {
-        src: "/projects/student.svg",
+        src: "/projects/qr-workflow-concept.svg",
         alt: {"en":"Generic project illustration (not a QR system screenshot)","id":"Ilustrasi proyek umum (bukan tangkapan layar sistem QR)"},
         width: 800,
         height: 450,
